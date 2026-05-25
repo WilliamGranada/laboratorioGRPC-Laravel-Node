@@ -1,0 +1,22 @@
+type Producto {
+  id: ID!
+  nombre: String!
+  descripcion: String!
+  precio: Float!
+}
+
+type EliminarResponse {
+  exito: Boolean!
+  mensaje: String!
+}
+
+type Query {
+  producto(id: ID!): Producto @field(resolver: "App\\GraphQL\\Queries\\ProductoResolver@obtener")
+  productos: [Producto!]! @field(resolver: "App\\GraphQL\\Queries\\ProductoResolver@listar")
+}
+
+type Mutation {
+  crearProducto(nombre: String!, descripcion: String!, precio: Float!): Producto @field(resolver: "App\\GraphQL\\Mutations\\ProductoResolver@crear")
+  actualizarProducto(id: ID!, nombre: String!, descripcion: String!, precio: Float!): Producto @field(resolver: "App\\GraphQL\\Mutations\\ProductoResolver@actualizar")
+  eliminarProducto(id: ID!): EliminarResponse @field(resolver: "App\\GraphQL\\Mutations\\ProductoResolver@eliminar")
+}

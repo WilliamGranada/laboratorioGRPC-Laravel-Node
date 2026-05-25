@@ -1,0 +1,53 @@
+syntax = "proto3";
+
+package inventario;
+
+option php_namespace = "App\\Grpc\\Inventario";
+option php_metadata_namespace = "App\\Grpc\\Inventario\\GPBMetadata";
+
+message Producto {
+  string id = 1;
+  string nombre = 2;
+  string descripcion = 3;
+  double precio = 4;
+}
+
+message CrearProductoRequest {
+  string nombre = 1;
+  string descripcion = 2;
+  double precio = 3;
+}
+
+message ObtenerProductoRequest {
+  string id = 1;
+}
+
+message ActualizarProductoRequest {
+  string id = 1;
+  string nombre = 2;
+  string descripcion = 3;
+  double precio = 4;
+}
+
+message EliminarProductoRequest {
+  string id = 1;
+}
+
+message EliminarProductoResponse {
+  bool exito = 1;
+  string mensaje = 2;
+}
+
+message ListarProductosRequest {}
+
+message ListarProductosResponse {
+  repeated Producto productos = 1;
+}
+
+service ProductoService {
+  rpc Crear(CrearProductoRequest) returns (Producto);
+  rpc ObtenerPorId(ObtenerProductoRequest) returns (Producto);
+  rpc ListarTodo(ListarProductosRequest) returns (ListarProductosResponse);
+  rpc Actualizar(ActualizarProductoRequest) returns (Producto);
+  rpc Eliminar(EliminarProductoRequest) returns (EliminarProductoResponse);
+}

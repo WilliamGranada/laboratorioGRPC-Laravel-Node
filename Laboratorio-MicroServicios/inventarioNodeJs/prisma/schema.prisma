@@ -1,0 +1,16 @@
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Producto {
+  id          String   @id @default(uuid())
+  nombre      String
+  descripcion String   @db.Text
+  precio      Float
+  createdAt   DateTime @default(now())
+}
